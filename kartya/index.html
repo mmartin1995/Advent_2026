@@ -20,32 +20,27 @@
     </header>
 
     <section class="game" aria-label="Kártyapakli">
-      <div class="deck-area">
-        <div class="deck" id="deck" aria-label="Lehúzható kártyapakli">
-          <div class="deck-card deck-card--back deck-card--third"></div>
-          <div class="deck-card deck-card--back deck-card--second"></div>
-          <button class="deck-card deck-card--back deck-card--top" id="drawCard" type="button" aria-label="Húzz egy kártyát">
-            <span class="deck-hint">HÚZZ EGYET</span>
-          </button>
+      <div class="deck-stage" id="deckStage">
+        <div class="deck-stack" aria-hidden="true">
+          <div class="stack-card stack-card--third"></div>
+          <div class="stack-card stack-card--second"></div>
+          <div class="stack-card stack-card--base"></div>
         </div>
-        <p class="deck-count" id="deckCount" aria-live="polite">12 kártya van a pakliban</p>
-      </div>
-
-      <div class="result-area">
-        <div class="revealed-card" id="revealedCard" aria-live="polite">
-          <div class="revealed-inner" id="revealedInner">
-            <div class="card-face card-face--back"></div>
-            <div class="card-face card-face--front">
+        <button class="deck-card" id="drawCard" type="button" aria-label="Húzz egy kártyát">
+          <span class="card-inner" id="cardInner">
+            <span class="card-side card-side--back"><span class="deck-hint">HÚZZ EGYET</span></span>
+            <span class="card-side card-side--front">
               <span class="front-kicker">A MAI MEGLEPETÉS</span>
-              <div class="food-icon" id="foodIcon" aria-hidden="true"></div>
-              <h2 id="restaurantName">Húzz egy kártyát!</h2>
-              <p class="front-caption">Egy közös falatnyi élmény vár rátok.</p>
+              <span class="food-icon" id="foodIcon" aria-hidden="true"></span>
+              <span class="restaurant-name" id="restaurantName"></span>
+              <span class="front-caption">Egy közös falatnyi élmény vár rátok.</span>
               <span class="front-number" id="cardNumber"></span>
-            </div>
-          </div>
-        </div>
-        <p class="result-message" id="resultMessage">A kihúzott kártya itt fog megjelenni.</p>
+            </span>
+          </span>
+        </button>
       </div>
+      <p class="deck-count" id="deckCount" aria-live="polite">12 kártya van a pakliban</p>
+      <p class="result-message" id="resultMessage" aria-live="polite">Húzz egy kártyát a pakliból!</p>
     </section>
 
     <div class="actions">
@@ -53,7 +48,7 @@
       <button class="button button--secondary" id="shuffleButton" type="button">Pakli keverése</button>
       <button class="button button--text" id="resetButton" type="button">Újrakezdés</button>
     </div>
-    <p class="footnote">Mind a négy étterem háromszor szerepel a pakliban. Egy húzás után a kártya kikerül a pakliból.</p>
+    <p class="footnote">Mind a négy étterem háromszor szerepel a 12 lapos pakliban. Egy húzás után a kártya kikerül a pakliból.</p>
   </main>
 </body>
 </html>
