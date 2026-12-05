@@ -255,3 +255,15 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#76
 
 /* Alig észrevehető kiadásazonosító a jobb alsó sarokban. */
 .build-version{position:fixed;right:8px;bottom:5px;z-index:10000;font:400 9px/1 'DM Sans',sans-serif;letter-spacing:.04em;color:#f6ead0;opacity:.24;pointer-events:none;user-select:none;text-shadow:0 1px 2px #160409;}
+
+
+/* Kisebb pakli és lassabb, szélesebb oldalirányú keveréshez több szabad tér. */
+.deck-stage{
+  width:min(64vw,225px);
+}
+@media(max-width:480px){
+  .deck-stage{
+    width:min(62vw,215px);
+    max-width:215px;
+  }
+}
