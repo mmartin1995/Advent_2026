@@ -83,15 +83,67 @@
   }
 
   function animateShuffle() {
-    deckStage.classList.remove('is-shuffling');
-    void deckStage.offsetWidth;
-    deckStage.classList.add('is-shuffling');
-    deckStack.querySelectorAll('.stack-card').forEach((card, index) => {
-      card.style.setProperty('--shuffle-delay', (index * 55) + 'ms');
-    });
-    drawCard.style.setProperty('--shuffle-delay', '180ms');
     window.clearTimeout(shuffleTimer);
-    shuffleTimer = window.setTimeout(() => deckStage.classList.remove('is-shuffling'), 1900);
+    deckStage.classList.remove('is-shuffling');
+
+    const layers = [...deckStack.querySelectorAll('.stack-card')];
+    if (layers.length < 2) return;
+
+    // A pakli két félre nyílik. Ezután a lapok felváltva,
+    // egyenként csúsznak a közös pakliba, mint a riffle shuffle-nél.
+    const middle = Math.ceil(layers.length / 2);
+    const leftPile = layers.slice(0, middle);
+    const rightPile = layers.slice(middle);
+    const ordered = [];
+    let li = leftPile.length - 1;
+    let ri = rightPile.length - 1;
+    while (li >= 0 || ri >= 0) {
+      if (li >= 0) ordered.push({card:leftPile[li], side:-1}), li--;
+      if (ri >= 0) ordered.push({card:rightPile[ri], side:1}), ri--;
+    }
+
+    // Rövid, látható szünet után a két csomag különválik.
+    layers.forEach((card,index) => {
+      const side = index < middle ? -1 : 1;
+      const offset = (index % Math.max(1,middle)) * 1.15;
+      card.style.zIndex = String(index + 1);
+      card.style.transform = `translate(${side * 27}px,${offset}px) rotate(${side * 3}deg)`;
+    });
+
+    drawCard.style.zIndex = String(layers.length + 2);
+    drawCard.style.pointerEvents = 'none';
+    const startDelay = 260;
+    const step = 105;
+    const duration = 310;
+
+    ordered.forEach(({card,side},index) => {
+      const offset = index * 0.9;
+      card.animate([
+        { transform: `translate(${side * 27}px,${offset - 5}px) rotate(${side * 3}deg)`, offset:0 },
+        { transform: `translate(${side * 38}px,${offset - 17}px) rotate(${side * 5}deg)`, offset:.28 },
+        { transform: `translate(${-side * 13}px,${offset - 8}px) rotate(${-side * 2}deg)`, offset:.68 },
+        { transform: `translate(0px,${offset}px) rotate(0deg)`, offset:1 }
+      ], {
+        duration,
+        delay:startDelay + index * step,
+        easing:'cubic-bezier(.22,.75,.25,1)',
+        fill:'forwards'
+      });
+      card.style.zIndex = String(layers.length + 3 + index);
+    });
+
+    const total = startDelay + Math.max(0,ordered.length - 1) * step + duration;
+    shuffleButton.disabled = true;
+    shuffleTimer = window.setTimeout(() => {
+      layers.forEach(card => {
+        card.getAnimations().forEach(animation => animation.cancel());
+        card.style.transform = '';
+        card.style.zIndex = '';
+      });
+      drawCard.style.pointerEvents = '';
+      update();
+      resultMessage.textContent = 'A pakli megkeverve! Húzhatsz egy lapot.';
+    }, total + 80);
   }
 
   function reset() {
@@ -105,8 +157,8 @@
     cardNumber.textContent = '';
     drawCard.setAttribute('aria-label', 'Húzz egy kártyát');
     resultMessage.textContent = 'Húzz egy kártyát a pakliból!';
-    animateShuffle();
     update();
+    animateShuffle();
   }
 
   drawCard.addEventListener('click', reveal);
@@ -114,9 +166,8 @@
   shuffleButton.addEventListener('click', () => {
     if (busy || remaining.length < 2) return;
     remaining = shuffle(remaining);
-    animateShuffle();
-    resultMessage.textContent = 'A pakli megkeverve! Húzhatsz egy lapot.';
     update();
+    animateShuffle();
   });
   resetButton.addEventListener('click', reset);
   reset();
