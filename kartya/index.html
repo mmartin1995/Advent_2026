@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a1018">
+  <meta name="description" content="Karácsonyi étteremkártya-húzás Pécsen.">
+  <title>Karácsonyi kártyahúzás</title>
+  <link rel="icon" href="card-back.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="cards.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="heading">
+      <p class="eyebrow">ADVENTI MEGLEPETÉS</p>
+      <h1>Húzz egy karácsonyi<br><span>étteremkártyát!</span></h1>
+      <p class="intro">Keverd meg a paklit, majd húzz egy lapot, és nézd meg, hová vezet a következő közös étkezés.</p>
+    </header>
+
+    <section class="game" aria-label="Kártyapakli">
+      <div class="deck-area">
+        <div class="deck" id="deck" aria-label="Lehúzható kártyapakli">
+          <div class="deck-card deck-card--back deck-card--third"></div>
+          <div class="deck-card deck-card--back deck-card--second"></div>
+          <button class="deck-card deck-card--back deck-card--top" id="drawCard" type="button" aria-label="Húzz egy kártyát">
+            <span class="deck-hint">HÚZZ EGYET</span>
+          </button>
+        </div>
+        <p class="deck-count" id="deckCount" aria-live="polite">12 kártya van a pakliban</p>
+      </div>
+
+      <div class="result-area">
+        <div class="revealed-card" id="revealedCard" aria-live="polite">
+          <div class="revealed-inner" id="revealedInner">
+            <div class="card-face card-face--back"></div>
+            <div class="card-face card-face--front">
+              <span class="front-kicker">A MAI MEGLEPETÉS</span>
+              <div class="food-icon" id="foodIcon" aria-hidden="true"></div>
+              <h2 id="restaurantName">Húzz egy kártyát!</h2>
+              <p class="front-caption">Egy közös falatnyi élmény vár rátok.</p>
+              <span class="front-number" id="cardNumber"></span>
+            </div>
+          </div>
+        </div>
+        <p class="result-message" id="resultMessage">A kihúzott kártya itt fog megjelenni.</p>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="button button--primary" id="drawButton" type="button">Kártya húzása</button>
+      <button class="button button--secondary" id="shuffleButton" type="button">Pakli keverése</button>
+      <button class="button button--text" id="resetButton" type="button">Újrakezdés</button>
+    </div>
+    <p class="footnote">Minden étterem négyszer szerepel a pakliban. Egy húzás után a kártya kikerül a pakliból.</p>
+  </main>
+</body>
+</html>
