@@ -23,6 +23,7 @@
   let busy = false;
   let hasRevealedCard = false;
   let shuffleTimer;
+  let shuffleStepTimers = [];
 
   function shuffle(list) {
     const result = [...list];
@@ -93,6 +94,8 @@
 
   function animateShuffle() {
     window.clearTimeout(shuffleTimer);
+    shuffleStepTimers.forEach(timer => window.clearTimeout(timer));
+    shuffleStepTimers = [];
     deckStack.querySelectorAll('*').forEach(card => card.getAnimations().forEach(animation => animation.cancel()));
     drawCard.getAnimations().forEach(animation => animation.cancel());
     deckStage.classList.remove('is-shuffling');
@@ -141,12 +144,12 @@
         fill: 'both'
       });
       animationHandles.push(animation);
-      window.setTimeout(() => {
+      shuffleStepTimers.push(window.setTimeout(() => {
         if (card.isConnected) card.style.zIndex = String(index + 1);
-      }, delay + Math.round(duration * 0.48));
-      window.setTimeout(() => {
+      }, delay + Math.round(duration * 0.48)));
+      shuffleStepTimers.push(window.setTimeout(() => {
         if (card.isConnected) card.style.zIndex = String(physicalCards.length - index + 20);
-      }, delay + Math.round(duration * 0.76));
+      }, delay + Math.round(duration * 0.76)));
     });
 
     const total = (physicalCards.length - 1) * stagger + duration;
