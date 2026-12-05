@@ -223,3 +223,31 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#76
 .deck-stack{z-index:3}
 .deck-stack .deck-card{position:absolute;inset:0;z-index:20}
 .deck-stage.is-shuffling .deck-card{transition:none!important}
+
+
+/* Új, valódi 12 lapos keverés: minden kártyaréteg önállóan animálódik. */
+.deck-stack .stack-card,
+.deck-stack .deck-card {
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.deck-stack .stack-card {
+  transition: none;
+  filter: saturate(.96);
+}
+.deck-stage.is-shuffling .stack-card,
+.deck-stage.is-shuffling .deck-card {
+  transition: none !important;
+  will-change: transform, opacity;
+}
+.deck-stage.is-shuffling .stack-card {
+  box-shadow: 0 16px 30px #12030899, inset 0 0 0 1px #f4d58c55;
+}
+.deck-stage.is-shuffling .deck-card {
+  box-shadow: 0 20px 34px #120308aa;
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-stack .stack-card,
+  .deck-stack .deck-card { will-change: auto; }
+}
