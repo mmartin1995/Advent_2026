@@ -15,3 +15,12 @@ A különálló, statikus kártyahúzó oldal a `/kartya/` útvonalon.
 
 ## Technológia
 Egyszerű HTML, CSS és JavaScript; nincs backend vagy adatbázis. GitHub Pages-kompatibilis statikus oldal.
+
+
+## Verziózás
+- Formátum: `MAJOR.MINOR.PATCH` (szemantikus verziózás).
+- **MAJOR**: jelentős, visszafelé nem kompatibilis változás.
+- **MINOR**: új funkció vagy nagyobb, kompatibilis fejlesztés.
+- **PATCH**: kisebb javítás vagy megjelenítési módosítás.
+- Az aktuális kiadás verziója: `v1.0.1`.
+- A verziószám a weboldal jobb alsó sarkában, visszafogott méretben jelenik meg.
