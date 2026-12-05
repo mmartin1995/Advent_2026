@@ -47,3 +47,58 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#76
 @keyframes shuffle-top{0%,100%{translate:0 0}25%{translate:-10px -8px}50%{translate:10px -4px}75%{translate:-4px 2px}}
 @media(max-width:480px){.page{padding-top:34px}.heading{margin-bottom:24px}.deck-stage{width:min(72vw,250px)}.actions{gap:8px;margin-top:24px}.button{padding:12px 16px;font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Látványosabb, több ütemű paklikeverés */
+.deck-stage.is-shuffling{animation:deck-rumble 1.35s cubic-bezier(.36,.07,.19,.97)}
+.deck-stage.is-shuffling .stack-card{will-change:transform,filter}
+.deck-stage.is-shuffling .stack-card--base{animation:shuffle-base 1.25s ease-in-out}
+.deck-stage.is-shuffling .stack-card--second{animation:shuffle-left 1.25s cubic-bezier(.3,.7,.25,1)}
+.deck-stage.is-shuffling .stack-card--third{animation:shuffle-right 1.25s cubic-bezier(.3,.7,.25,1)}
+.deck-stage.is-shuffling .card-inner{animation:shuffle-top 1.25s cubic-bezier(.3,.7,.25,1)}
+.deck-stage.is-shuffling .card-side--back{box-shadow:inset 0 0 0 3px #f4d58c66}
+@keyframes deck-rumble{
+  0%,100%{transform:translateX(0) rotate(0) scale(1)}
+  10%{transform:translateX(-5px) rotate(-2deg) scale(1.015)}
+  20%{transform:translateX(6px) rotate(2deg) scale(1.02)}
+  32%{transform:translateX(-7px) rotate(-2.5deg) scale(1.025)}
+  44%{transform:translateX(7px) rotate(2deg) scale(1.02)}
+  56%{transform:translateX(-5px) rotate(-1.5deg) scale(1.015)}
+  68%{transform:translateX(4px) rotate(1deg) scale(1.01)}
+  82%{transform:translateX(-2px) rotate(-.5deg)}
+}
+@keyframes shuffle-base{
+  0%,100%{transform:translate(0,8px) rotate(0) scale(1)}
+  18%{transform:translate(-17px,-13px) rotate(-8deg) scale(1.03)}
+  38%{transform:translate(19px,-9px) rotate(9deg) scale(1.04)}
+  58%{transform:translate(-13px,3px) rotate(-6deg) scale(1.02)}
+  78%{transform:translate(8px,-5px) rotate(4deg) scale(1.01)}
+}
+@keyframes shuffle-left{
+  0%,100%{transform:translate(8px,5px) rotate(3deg);filter:brightness(.85)}
+  15%{transform:translate(-42px,-18px) rotate(-16deg);filter:brightness(1.05)}
+  32%{transform:translate(35px,-22px) rotate(15deg);filter:brightness(.95)}
+  50%{transform:translate(-30px,8px) rotate(-12deg);filter:brightness(1.08)}
+  68%{transform:translate(23px,-16px) rotate(10deg);filter:brightness(.9)}
+  84%{transform:translate(-12px,0) rotate(-5deg);filter:brightness(.95)}
+}
+@keyframes shuffle-right{
+  0%,100%{transform:translate(-9px,9px) rotate(-4deg);filter:brightness(.7)}
+  15%{transform:translate(42px,-20px) rotate(16deg);filter:brightness(.98)}
+  32%{transform:translate(-35px,-16px) rotate(-15deg);filter:brightness(1.08)}
+  50%{transform:translate(30px,5px) rotate(12deg);filter:brightness(.9)}
+  68%{transform:translate(-23px,-18px) rotate(-10deg);filter:brightness(1.05)}
+  84%{transform:translate(12px,1px) rotate(5deg);filter:brightness(.82)}
+}
+@keyframes shuffle-top{
+  0%,100%{translate:0 0;rotate:0deg}
+  14%{translate:-24px -24px;rotate:-9deg}
+  29%{translate:27px -19px;rotate:10deg}
+  44%{translate:-20px 11px;rotate:-8deg}
+  59%{translate:22px -15px;rotate:8deg}
+  74%{translate:-13px -7px;rotate:-5deg}
+  88%{translate:6px 3px;rotate:2deg}
+}
+@media(max-width:480px){
+  @keyframes shuffle-left{0%,100%{transform:translate(8px,5px) rotate(3deg)}15%{transform:translate(-28px,-14px) rotate(-13deg)}32%{transform:translate(25px,-18px) rotate(12deg)}50%{transform:translate(-22px,6px) rotate(-10deg)}68%{transform:translate(17px,-12px) rotate(8deg)}84%{transform:translate(-8px,0) rotate(-4deg)}}
+  @keyframes shuffle-right{0%,100%{transform:translate(-9px,9px) rotate(-4deg)}15%{transform:translate(28px,-16px) rotate(13deg)}32%{transform:translate(-25px,-14px) rotate(-12deg)}50%{transform:translate(22px,4px) rotate(10deg)}68%{transform:translate(-17px,-13px) rotate(-8deg)}84%{transform:translate(8px,1px) rotate(4deg)}}
+}
