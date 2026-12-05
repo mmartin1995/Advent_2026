@@ -267,3 +267,23 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#76
     max-width:215px;
   }
 }
+
+
+/* A pakli és az eredményfelirat között állandó helyet hagyunk,
+   hogy a kártyák animáció közben se érjenek a szöveghez. */
+.deck-stage{
+  margin-bottom: 34px;
+}
+.result-message{
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 1.5em;
+  margin: 0;
+  padding-top: 2px;
+}
+@media(max-width:480px){
+  .deck-stage{
+    margin-bottom: 30px;
+  }
+}
