@@ -43,6 +43,7 @@
       layer.style.zIndex = String(i + 1);
       deckStack.appendChild(layer);
     }
+    deckStack.appendChild(drawCard);
     drawCard.style.zIndex = String(layers + 2);
   }
 
@@ -87,13 +88,14 @@
     deckStage.classList.remove('is-shuffling');
 
     const layers = [...deckStack.querySelectorAll('.stack-card')];
-    if (layers.length < 2) return;
+    const physicalCards = [...layers, drawCard];
+    if (physicalCards.length < 2) return;
 
     // A pakli két félre nyílik. Ezután a lapok felváltva,
     // egyenként csúsznak a közös pakliba, mint a riffle shuffle-nél.
-    const middle = Math.ceil(layers.length / 2);
-    const leftPile = layers.slice(0, middle);
-    const rightPile = layers.slice(middle);
+    const middle = Math.ceil(physicalCards.length / 2);
+    const leftPile = physicalCards.slice(0, middle);
+    const rightPile = physicalCards.slice(middle);
     const ordered = [];
     let li = leftPile.length - 1;
     let ri = rightPile.length - 1;
@@ -103,14 +105,13 @@
     }
 
     // Rövid, látható szünet után a két csomag különválik.
-    layers.forEach((card,index) => {
+    physicalCards.forEach((card,index) => {
       const side = index < middle ? -1 : 1;
       const offset = (index % Math.max(1,middle)) * 1.15;
       card.style.zIndex = String(index + 1);
       card.style.transform = `translate(${side * 27}px,${offset}px) rotate(${side * 3}deg)`;
     });
 
-    drawCard.style.zIndex = String(layers.length + 2);
     drawCard.style.pointerEvents = 'none';
     const startDelay = 260;
     const step = 105;
@@ -135,7 +136,7 @@
     const total = startDelay + Math.max(0,ordered.length - 1) * step + duration;
     shuffleButton.disabled = true;
     shuffleTimer = window.setTimeout(() => {
-      layers.forEach(card => {
+      physicalCards.forEach(card => {
         card.getAnimations().forEach(animation => animation.cancel());
         card.style.transform = '';
         card.style.zIndex = '';
