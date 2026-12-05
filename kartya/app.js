@@ -93,6 +93,8 @@
 
   function animateShuffle() {
     window.clearTimeout(shuffleTimer);
+    deckStack.querySelectorAll('*').forEach(card => card.getAnimations().forEach(animation => animation.cancel()));
+    drawCard.getAnimations().forEach(animation => animation.cancel());
     deckStage.classList.remove('is-shuffling');
     const physicalCards = [...deckStack.querySelectorAll('.stack-card'), ...(drawCard.isConnected ? [drawCard] : [])];
     if (physicalCards.length < 2) {
