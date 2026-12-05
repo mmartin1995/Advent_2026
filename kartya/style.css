@@ -218,3 +218,8 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#76
 .deck-stage.is-shuffling .stack-card{animation:none!important;transition:none!important}
 .deck-stage.is-shuffling .deck-card{animation:none!important}
 .deck-stack .stack-card{will-change:transform}
+
+/* A legfelső, kattintható kártya is a pakli rétegei közé kerül. */
+.deck-stack{z-index:3}
+.deck-stack .deck-card{position:absolute;inset:0;z-index:20}
+.deck-stage.is-shuffling .deck-card{transition:none!important}
