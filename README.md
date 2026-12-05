@@ -22,5 +22,5 @@ Egyszerű HTML, CSS és JavaScript; nincs backend vagy adatbázis. GitHub Pages-
 - **MAJOR**: jelentős, visszafelé nem kompatibilis változás.
 - **MINOR**: új funkció vagy nagyobb, kompatibilis fejlesztés.
 - **PATCH**: kisebb javítás vagy megjelenítési módosítás.
-- Az aktuális kiadás verziója: `v1.0.12`.
+- Az aktuális kiadás verziója: `v1.0.13`.
 - A verziószám a weboldal jobb alsó sarkában, visszafogott méretben jelenik meg.
