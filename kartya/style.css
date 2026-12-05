@@ -6,284 +6,29 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#76
 .heading{max-width:620px;margin:0 auto 28px}
 .eyebrow{font-size:.72rem;letter-spacing:.28em;color:var(--gold);font-weight:700;margin:0 0 14px}
 .heading h1{font:600 clamp(2.2rem,6vw,4rem)/1.08 'Playfair Display',serif;margin:0;color:#fff4df}
-.heading h1 span{color:var(--gold)}
-.intro{max-width:520px;margin:18px auto 0;color:#e3cfc0;line-height:1.65;font-size:.98rem}
 .game{display:flex;flex-direction:column;align-items:center}
-.deck-stage{position:relative;width:min(72vw,280px);aspect-ratio:3/4;perspective:1200px;isolation:isolate}
-.deck-stack{position:absolute;inset:0;pointer-events:none}
-.stack-card{position:absolute;inset:0;border-radius:16px;background:url('card-back.svg') center/cover;box-shadow:0 18px 36px #16040988;transition:transform .35s ease}
-.stack-card--base{transform:translate(0,8px)}
-.stack-card--second{transform:translate(8px,5px) rotate(3deg);filter:brightness(.85)}
-.stack-card--third{transform:translate(-9px,9px) rotate(-4deg);filter:brightness(.7)}
-.deck-card{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:16px;background:transparent;cursor:pointer;perspective:1200px;z-index:2}
+.deck-stage{position:relative;width:min(64vw,225px);aspect-ratio:3/4;perspective:1200px;isolation:isolate;flex:0 0 auto;margin:0 auto 34px}
+.deck-stack{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:visible}
+.stack-card{position:absolute;inset:0;border:1px solid #c9a65e;border-radius:16px;background:url('card-back.svg') center/100% 100% no-repeat;box-shadow:0 7px 12px #16040966;transform:translate(calc(var(--layer,0)*.45px),calc(var(--layer,0)*1.05px)) rotate(calc(var(--layer,0)*.12deg));transform-origin:50% 50%;will-change:transform}
+.deck-card{position:absolute;inset:0;z-index:30;display:block;width:100%;height:100%;padding:0;border:0;border-radius:16px;background:transparent;cursor:pointer;perspective:1200px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .deck-card:disabled{cursor:default}
-.card-inner{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.75,.2,1);border-radius:16px;box-shadow:0 18px 36px #16040988}
+.card-inner{position:absolute;inset:0;display:block;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.75,.2,1);border-radius:16px;box-shadow:0 18px 36px #16040988}
 .deck-card.is-flipped .card-inner{transform:rotateY(180deg)}
-.card-side{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:16px;overflow:hidden;backface-visibility:hidden}
-.card-side--back{background:url('card-back.svg') center/cover}
-.deck-hint{position:absolute;bottom:7%;font-size:.7rem;letter-spacing:.24em;font-weight:700;color:#f8e6bf;text-shadow:0 1px 5px #23080b}
-.card-side--front{transform:rotateY(180deg);background:linear-gradient(145deg,#fff3d8,#e8d2a7);border:7px double #b38a43;color:var(--ink);padding:24px 16px}
-.front-kicker{font-size:.6rem;letter-spacing:.18em;color:#8e672d;font-weight:700}
+.card-side{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:16px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.card-side--back{transform:rotateY(0deg) translateZ(1px);background:url('card-back.svg') center/100% 100% no-repeat}
+.card-side--front{transform:rotateY(180deg) translateZ(1px);background:linear-gradient(145deg,#fff3d8,#e8d2a7);border:7px double #b38a43;color:var(--ink);padding:24px 16px}
 .food-icon{display:block;width:clamp(78px,24vw,112px);height:clamp(78px,24vw,112px);margin:20px 0 12px;color:#8f2930}
 .food-icon svg{width:100%;height:100%;filter:drop-shadow(0 3px 1px #8e6c3a33)}
 .restaurant-name{font:700 clamp(1.35rem,4.6vw,1.8rem)/1.1 'Playfair Display',serif;text-align:center}
-.front-caption{font-size:.72rem;color:#745b3b;margin-top:10px;line-height:1.4}
 .front-number{position:absolute;bottom:12px;font-size:.62rem;color:#9a7848;letter-spacing:.15em}
-.deck-count{font-size:.88rem;color:#e5cda9;margin:22px 0 0}
-.result-message{font-size:.88rem;color:#e5cda9;margin:10px 0 0;min-height:1.4em}
+.result-message{position:relative;z-index:1;width:100%;min-height:1.5em;margin:0;padding-top:2px;font-size:.88rem;color:#e5cda9}
 .actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:28px auto 0}
 .button{font:600 .9rem 'DM Sans',sans-serif;border-radius:999px;padding:13px 22px;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
 .button:hover:not(:disabled){transform:translateY(-2px)}
 .button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .button--primary{background:var(--gold);color:#351016;border:1px solid #f1d99d;box-shadow:0 6px 20px #17050a55}
 .button--secondary{background:#ffffff0b;border:1px solid #b98f54;color:#f5e4c7}
-.button--text{background:transparent;border:1px solid transparent;color:#d9bfa5}
-.footnote{font-size:.75rem;line-height:1.5;color:#c5a995;margin:20px auto 0;max-width:500px}
-.deck-stage.is-shuffling .stack-card--second{animation:shuffle-left .65s ease}
-.deck-stage.is-shuffling .stack-card--third{animation:shuffle-right .65s ease}
-.deck-stage.is-shuffling .card-inner{animation:shuffle-top .65s ease}
-@keyframes shuffle-left{0%,100%{transform:translate(8px,5px) rotate(3deg)}25%{transform:translate(-20px,-8px) rotate(-9deg)}50%{transform:translate(13px,-3px) rotate(7deg)}75%{transform:translate(-5px,3px) rotate(-3deg)}}
-@keyframes shuffle-right{0%,100%{transform:translate(-9px,9px) rotate(-4deg)}25%{transform:translate(17px,-10px) rotate(8deg)}50%{transform:translate(-15px,-5px) rotate(-8deg)}75%{transform:translate(7px,4px) rotate(3deg)}}
-@keyframes shuffle-top{0%,100%{translate:0 0}25%{translate:-10px -8px}50%{translate:10px -4px}75%{translate:-4px 2px}}
-@media(max-width:480px){.page{padding-top:34px}.heading{margin-bottom:24px}.deck-stage{width:min(72vw,250px)}.actions{gap:8px;margin-top:24px}.button{padding:12px 16px;font-size:.82rem}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-
-/* Látványosabb, több ütemű paklikeverés */
-.deck-stage.is-shuffling{animation:deck-rumble 1.35s cubic-bezier(.36,.07,.19,.97)}
-.deck-stage.is-shuffling .stack-card{will-change:transform,filter}
-.deck-stage.is-shuffling .stack-card--base{animation:shuffle-base 1.25s ease-in-out}
-.deck-stage.is-shuffling .stack-card--second{animation:shuffle-left 1.25s cubic-bezier(.3,.7,.25,1)}
-.deck-stage.is-shuffling .stack-card--third{animation:shuffle-right 1.25s cubic-bezier(.3,.7,.25,1)}
-.deck-stage.is-shuffling .card-inner{animation:shuffle-top 1.25s cubic-bezier(.3,.7,.25,1)}
-.deck-stage.is-shuffling .card-side--back{box-shadow:inset 0 0 0 3px #f4d58c66}
-@keyframes deck-rumble{
-  0%,100%{transform:translateX(0) rotate(0) scale(1)}
-  10%{transform:translateX(-5px) rotate(-2deg) scale(1.015)}
-  20%{transform:translateX(6px) rotate(2deg) scale(1.02)}
-  32%{transform:translateX(-7px) rotate(-2.5deg) scale(1.025)}
-  44%{transform:translateX(7px) rotate(2deg) scale(1.02)}
-  56%{transform:translateX(-5px) rotate(-1.5deg) scale(1.015)}
-  68%{transform:translateX(4px) rotate(1deg) scale(1.01)}
-  82%{transform:translateX(-2px) rotate(-.5deg)}
-}
-@keyframes shuffle-base{
-  0%,100%{transform:translate(0,8px) rotate(0) scale(1)}
-  18%{transform:translate(-17px,-13px) rotate(-8deg) scale(1.03)}
-  38%{transform:translate(19px,-9px) rotate(9deg) scale(1.04)}
-  58%{transform:translate(-13px,3px) rotate(-6deg) scale(1.02)}
-  78%{transform:translate(8px,-5px) rotate(4deg) scale(1.01)}
-}
-@keyframes shuffle-left{
-  0%,100%{transform:translate(8px,5px) rotate(3deg);filter:brightness(.85)}
-  15%{transform:translate(-42px,-18px) rotate(-16deg);filter:brightness(1.05)}
-  32%{transform:translate(35px,-22px) rotate(15deg);filter:brightness(.95)}
-  50%{transform:translate(-30px,8px) rotate(-12deg);filter:brightness(1.08)}
-  68%{transform:translate(23px,-16px) rotate(10deg);filter:brightness(.9)}
-  84%{transform:translate(-12px,0) rotate(-5deg);filter:brightness(.95)}
-}
-@keyframes shuffle-right{
-  0%,100%{transform:translate(-9px,9px) rotate(-4deg);filter:brightness(.7)}
-  15%{transform:translate(42px,-20px) rotate(16deg);filter:brightness(.98)}
-  32%{transform:translate(-35px,-16px) rotate(-15deg);filter:brightness(1.08)}
-  50%{transform:translate(30px,5px) rotate(12deg);filter:brightness(.9)}
-  68%{transform:translate(-23px,-18px) rotate(-10deg);filter:brightness(1.05)}
-  84%{transform:translate(12px,1px) rotate(5deg);filter:brightness(.82)}
-}
-@keyframes shuffle-top{
-  0%,100%{translate:0 0;rotate:0deg}
-  14%{translate:-24px -24px;rotate:-9deg}
-  29%{translate:27px -19px;rotate:10deg}
-  44%{translate:-20px 11px;rotate:-8deg}
-  59%{translate:22px -15px;rotate:8deg}
-  74%{translate:-13px -7px;rotate:-5deg}
-  88%{translate:6px 3px;rotate:2deg}
-}
-@media(max-width:480px){
-  @keyframes shuffle-left{0%,100%{transform:translate(8px,5px) rotate(3deg)}15%{transform:translate(-28px,-14px) rotate(-13deg)}32%{transform:translate(25px,-18px) rotate(12deg)}50%{transform:translate(-22px,6px) rotate(-10deg)}68%{transform:translate(17px,-12px) rotate(8deg)}84%{transform:translate(-8px,0) rotate(-4deg)}}
-  @keyframes shuffle-right{0%,100%{transform:translate(-9px,9px) rotate(-4deg)}15%{transform:translate(28px,-16px) rotate(13deg)}32%{transform:translate(-25px,-14px) rotate(-12deg)}50%{transform:translate(22px,4px) rotate(10deg)}68%{transform:translate(-17px,-13px) rotate(-8deg)}84%{transform:translate(8px,1px) rotate(4deg)}}
-}
-
-/* Mobilos kártyaméret és a kártya két oldalának stabil 3D elválasztása */
-.deck-stage{
-  width:min(72vw,250px);
-  aspect-ratio:3 / 4;
-  flex:0 0 auto;
-  margin-inline:auto;
-}
-.deck-stack,.deck-card,.card-inner{position:absolute;inset:0;width:100%;height:100%}
-.deck-card{display:block;overflow:visible;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.card-inner{
-  display:block;
-  transform-style:preserve-3d;
-  -webkit-transform-style:preserve-3d;
-}
-.card-side{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  display:flex;
-  -webkit-backface-visibility:hidden;
-  backface-visibility:hidden;
-}
-.card-side--back{
-  transform:rotateY(0deg) translateZ(1px);
-  -webkit-transform:rotateY(0deg) translateZ(1px);
-  background-image:url('card-back.svg');
-  background-position:center;
-  background-size:100% 100%;
-  background-repeat:no-repeat;
-}
-.card-side--front{
-  transform:rotateY(180deg) translateZ(1px);
-  -webkit-transform:rotateY(180deg) translateZ(1px);
-}
-.deck-hint{z-index:1;bottom:7%;left:0;right:0;text-align:center}
-@media(max-width:480px){
-  .page{width:min(100% - 28px,760px);padding:30px 0 32px}
-  .heading{margin-bottom:20px}
-  .heading h1{font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.12}
-  .deck-stage{width:min(68vw,245px);max-width:245px}
-  .card-side--front{padding:18px 12px}
-  .food-icon{width:78px;height:78px;margin:14px 0 10px}
-  .restaurant-name{font-size:1.35rem}
-  .front-caption{font-size:.68rem}
-  .deck-count{margin-top:18px}
-  .actions{margin-top:20px}
-}
-
-/* A pakli minden lapja külön réteg; keveréskor két csomagként szétválik és összecsúszik. */
-.deck-stack{z-index:1;overflow:visible}
-.stack-card{
-  --layer:0;
-  position:absolute;inset:0;
-  border:1px solid #c9a65e;
-  border-radius:16px;
-  background:url('card-back.svg') center/100% 100% no-repeat;
-  box-shadow:0 7px 12px #16040966;
-  transform:translate(calc(var(--layer) * .45px),calc(var(--layer) * 1.05px)) rotate(calc(var(--layer) * .12deg));
-  transform-origin:50% 50%;
-}
-.deck-card{z-index:30}
-.deck-stage.is-shuffling .stack-card,
-.deck-stage.is-shuffling .deck-card{
-  animation-duration:1.75s;
-  animation-timing-function:cubic-bezier(.2,.72,.2,1);
-  animation-fill-mode:both;
-  animation-delay:var(--shuffle-delay,0ms);
-}
-.deck-stage.is-shuffling .stack-card:nth-child(odd),
-.deck-stage.is-shuffling .deck-card{animation-name:riffle-left}
-.deck-stage.is-shuffling .stack-card:nth-child(even){animation-name:riffle-right}
-@keyframes riffle-left{
-  0%{transform:translate(0,0) rotate(0) scale(1)}
-  15%{transform:translate(-34px,-35px) rotate(-8deg) scale(1.03)}
-  32%{transform:translate(-38px,-78px) rotate(-11deg) scale(1.045)}
-  48%{transform:translate(-17px,-24px) rotate(-5deg) scale(1.025)}
-  65%{transform:translate(-26px,-60px) rotate(-8deg) scale(1.035)}
-  82%{transform:translate(-8px,-10px) rotate(-2deg) scale(1.01)}
-  100%{transform:translate(calc(var(--layer,0) * .45px),calc(var(--layer,0) * 1.05px)) rotate(calc(var(--layer,0) * .12deg)) scale(1)}
-}
-@keyframes riffle-right{
-  0%{transform:translate(0,0) rotate(0) scale(1)}
-  15%{transform:translate(34px,-48px) rotate(8deg) scale(1.03)}
-  32%{transform:translate(38px,-92px) rotate(11deg) scale(1.045)}
-  48%{transform:translate(17px,-30px) rotate(5deg) scale(1.025)}
-  65%{transform:translate(26px,-72px) rotate(8deg) scale(1.035)}
-  82%{transform:translate(8px,-12px) rotate(2deg) scale(1.01)}
-  100%{transform:translate(calc(var(--layer,0) * .45px),calc(var(--layer,0) * 1.05px)) rotate(calc(var(--layer,0) * .12deg)) scale(1)}
-}
-@media(max-width:480px){
-  @keyframes riffle-left{
-    0%{transform:translate(0,0) rotate(0) scale(1)}
-    15%{transform:translate(-22px,-30px) rotate(-8deg) scale(1.03)}
-    32%{transform:translate(-25px,-62px) rotate(-11deg) scale(1.04)}
-    48%{transform:translate(-12px,-20px) rotate(-5deg) scale(1.02)}
-    65%{transform:translate(-18px,-48px) rotate(-8deg) scale(1.03)}
-    82%{transform:translate(-5px,-8px) rotate(-2deg) scale(1.01)}
-    100%{transform:translate(calc(var(--layer,0) * .45px),calc(var(--layer,0) * 1.05px)) rotate(calc(var(--layer,0) * .12deg)) scale(1)}
-  }
-  @keyframes riffle-right{
-    0%{transform:translate(0,0) rotate(0) scale(1)}
-    15%{transform:translate(22px,-38px) rotate(8deg) scale(1.03)}
-    32%{transform:translate(25px,-68px) rotate(11deg) scale(1.04)}
-    48%{transform:translate(12px,-24px) rotate(5deg) scale(1.02)}
-    65%{transform:translate(18px,-54px) rotate(8deg) scale(1.03)}
-    82%{transform:translate(5px,-9px) rotate(2deg) scale(1.01)}
-    100%{transform:translate(calc(var(--layer,0) * .45px),calc(var(--layer,0) * 1.05px)) rotate(calc(var(--layer,0) * .12deg)) scale(1)}
-  }
-}
-
-/* A keverés alatt minden kártyaréteg külön animálható; a sorrendet a JS vezérli. */
-.deck-stage.is-shuffling .stack-card{animation:none!important;transition:none!important}
-.deck-stage.is-shuffling .deck-card{animation:none!important}
-.deck-stack .stack-card{will-change:transform}
-
-/* A legfelső, kattintható kártya is a pakli rétegei közé kerül. */
-.deck-stack{z-index:3}
-.deck-stack .deck-card{position:absolute;inset:0;z-index:20}
-.deck-stage.is-shuffling .deck-card{transition:none!important}
-
-
-/* Új, valódi 12 lapos keverés: minden kártyaréteg önállóan animálódik. */
-.deck-stack .stack-card,
-.deck-stack .deck-card {
-  transform-origin: 50% 50%;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-}
-.deck-stack .stack-card {
-  transition: none;
-  filter: saturate(.96);
-}
-.deck-stage.is-shuffling .stack-card,
-.deck-stage.is-shuffling .deck-card {
-  transition: none !important;
-  will-change: transform, opacity;
-}
-.deck-stage.is-shuffling .stack-card {
-  box-shadow: 0 16px 30px #12030899, inset 0 0 0 1px #f4d58c55;
-}
-.deck-stage.is-shuffling .deck-card {
-  box-shadow: 0 20px 34px #120308aa;
-}
-@media (prefers-reduced-motion: reduce) {
-  .deck-stack .stack-card,
-  .deck-stack .deck-card { will-change: auto; }
-}
-
-
-/* Alig észrevehető kiadásazonosító a jobb alsó sarokban. */
-.build-version{position:fixed;right:8px;bottom:5px;z-index:10000;font:400 9px/1 'DM Sans',sans-serif;letter-spacing:.04em;color:#f6ead0;opacity:.24;pointer-events:none;user-select:none;text-shadow:0 1px 2px #160409;}
-
-
-/* Kisebb pakli és lassabb, szélesebb oldalirányú keveréshez több szabad tér. */
-.deck-stage{
-  width:min(64vw,225px);
-}
-@media(max-width:480px){
-  .deck-stage{
-    width:min(62vw,215px);
-    max-width:215px;
-  }
-}
-
-
-/* A pakli és az eredményfelirat között állandó helyet hagyunk,
-   hogy a kártyák animáció közben se érjenek a szöveghez. */
-.deck-stage{
-  margin-bottom: 34px;
-}
-.result-message{
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  min-height: 1.5em;
-  margin: 0;
-  padding-top: 2px;
-}
-@media(max-width:480px){
-  .deck-stage{
-    margin-bottom: 30px;
-  }
-}
+.build-version{position:fixed;right:8px;bottom:5px;z-index:10000;font:400 9px/1 'DM Sans',sans-serif;letter-spacing:.04em;color:#f6ead0;opacity:.24;pointer-events:none;user-select:none;text-shadow:0 1px 2px #160409}
+.deck-stage.is-shuffling .stack-card,.deck-stage.is-shuffling .deck-card{transition:none!important;will-change:transform;box-shadow:0 16px 30px #12030899,inset 0 0 0 1px #f4d58c55}
+@media(max-width:480px){.page{width:min(100% - 28px,760px);padding:30px 0 32px}.heading{margin-bottom:20px}.heading h1{font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.12}.deck-stage{width:min(62vw,215px);max-width:215px;margin-bottom:30px}.card-side--front{padding:18px 12px}.food-icon{width:78px;height:78px;margin:14px 0 10px}.restaurant-name{font-size:1.35rem}.actions{gap:8px;margin-top:20px}.button{padding:12px 16px;font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.deck-stack .stack-card,.deck-stack .deck-card{will-change:auto}}
