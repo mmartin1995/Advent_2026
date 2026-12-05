@@ -93,18 +93,19 @@
     window.clearTimeout(shuffleTimer);
     shuffleStepTimers.forEach(timer => window.clearTimeout(timer));
     shuffleStepTimers = [];
-    deckStack.querySelectorAll('*').forEach(card => card.getAnimations().forEach(animation => animation.cancel()));
-    drawCard.getAnimations().forEach(animation => animation.cancel());
+    [...deckStack.querySelectorAll('*'), drawCard].forEach(card => {
+      card.getAnimations().forEach(animation => animation.cancel());
+    });
     deckStage.classList.remove('is-shuffling');
 
     const physicalCards = [...deckStack.querySelectorAll('.stack-card'), ...(drawCard.isConnected ? [drawCard] : [])];
-    if (physicalCards.length < 2) {
+    const count = physicalCards.length;
+    if (count < 2) {
       update();
       return;
     }
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       resultMessage.textContent = 'A pakli megkeverve! Húzhatsz egy lapot.';
       update();
       return;
@@ -116,43 +117,37 @@
     drawCard.disabled = true;
     drawCard.style.pointerEvents = 'none';
 
-    // Klasszikus riffle-keverés: két félpakli szétnyílik, kissé meghajlik,
-    // majd a lapok felváltva, kis csúszással egymás közé peregnek.
-    const count = physicalCards.length;
+    // Két jól elkülönülő félpakli, majd váltakozó, lapról lapra történő
+    // visszafűzés. A kártyák tényleges z-indexe minden behelyezéskor változik.
     const midpoint = Math.ceil(count / 2);
     const leftPile = physicalCards.slice(0, midpoint);
     const rightPile = physicalCards.slice(midpoint);
-    const width = Math.min(42, Math.max(27, window.innerWidth * 0.075));
-    const height = Math.min(26, Math.max(16, window.innerWidth * 0.045));
-    const splitDuration = 820;
-    const riffleDuration = 1750;
-    const settleDuration = 650;
-    const gap = 82;
+    const splitX = Math.min(104, Math.max(76, window.innerWidth * .23));
+    const splitY = Math.min(62, Math.max(44, window.innerWidth * .13));
+    const splitDuration = 760;
+    const riffleDuration = 560;
+    const settleDuration = 520;
+    const slotGap = 145;
     const animations = [];
 
     physicalCards.forEach((card, index) => {
       const isLeft = index < midpoint;
       const pileIndex = isLeft ? index : index - midpoint;
-      const pileLength = isLeft ? leftPile.length : rightPile.length;
-      const spread = (pileIndex - (pileLength - 1) / 2) * 2.2;
       const direction = isLeft ? -1 : 1;
-      const lift = height + pileIndex * 1.5;
-      const splitFrames = [
-        { transform: 'translate3d(0,0,0) rotate(0deg) scale(1)', offset: 0 },
-        { transform: `translate3d(${direction * width * .45}px,${-lift * .45}px,0) rotate(${direction * 4}deg) scale(1.025)`, offset: .48 },
-        { transform: `translate3d(${direction * (width + spread)}px,${-lift}px,0) rotate(${direction * 7}deg) scale(1.035)`, offset: 1 }
-      ];
-      card.style.zIndex = String(count - index + 20);
-      animations.push(card.animate(splitFrames, {
+      const fan = (pileIndex - ((isLeft ? leftPile : rightPile).length - 1) / 2) * 2.8;
+      card.style.zIndex = String(count - index + 30);
+      animations.push(card.animate([
+        { transform: 'translate3d(0,0,0) rotate(0deg) scale(1)' },
+        { transform: `translate3d(${direction * splitX * .62}px,${-splitY * .55}px,0) rotate(${direction * 8}deg) scale(1.045)`, offset: .62 },
+        { transform: `translate3d(${direction * (splitX + fan)}px,${-splitY}px,0) rotate(${direction * 11}deg) scale(1.055)` }
+      ], {
         duration: splitDuration,
-        delay: pileIndex * 22,
-        easing: 'cubic-bezier(.22,.72,.2,1)',
+        delay: pileIndex * 24,
+        easing: 'cubic-bezier(.18,.72,.2,1)',
         fill: 'both'
       }));
     });
 
-    // A lapok felváltva kerülnek vissza középre. A z-index is változik,
-    // ezért ténylegesen egymás fölé/ alá csúsznak, nem csak együtt mozognak.
     const interleaveOrder = [];
     let leftIndex = 0;
     let rightIndex = 0;
@@ -166,30 +161,33 @@
       const isLeft = originalIndex < midpoint;
       const pileIndex = isLeft ? originalIndex : originalIndex - midpoint;
       const direction = isLeft ? -1 : 1;
-      const fan = (slot - (count - 1) / 2) * 1.15;
-      const delay = slot * gap;
+      const delay = splitDuration + slot * slotGap;
+      const targetZ = slot + 60;
+
+      // A z-index-váltás a visszafűzés közepén történik, amikor a lap
+      // áthalad a pakli középvonalán, így a takarási sorrend is láthatóan cserélődik.
       shuffleStepTimers.push(window.setTimeout(() => {
-        if (card.isConnected) card.style.zIndex = String(slot + 50);
-      }, splitDuration + delay + 90));
+        if (card.isConnected) card.style.zIndex = String(targetZ);
+      }, delay + Math.round(riffleDuration * .42)));
 
       animations.push(card.animate([
-        { transform: `translate3d(${direction * (width + (pileIndex - 2) * 2)}px,${-height - pileIndex * 1.5}px,0) rotate(${direction * 7}deg) scale(1.035)`, offset: 0 },
-        { transform: `translate3d(${direction * width * .55}px,${-height * .65}px,0) rotate(${direction * 5}deg) scale(1.04)`, offset: .32 },
-        { transform: `translate3d(${-direction * 8}px,${-height * .2}px,0) rotate(${-direction * 3}deg) scale(1.025)`, offset: .68 },
-        { transform: `translate3d(${fan}px,${Math.abs(fan) * .22}px,0) rotate(${fan * .22}deg) scale(1.012)`, offset: 1 }
+        { transform: `translate3d(${direction * splitX}px,${-splitY}px,0) rotate(${direction * 11}deg) scale(1.055)`, offset: 0 },
+        { transform: `translate3d(${direction * splitX * .58}px,${-splitY * .7}px,0) rotate(${direction * 7}deg) scale(1.05)`, offset: .38 },
+        { transform: `translate3d(${-direction * 24}px,${-splitY * .25}px,0) rotate(${-direction * 4}deg) scale(1.035)`, offset: .72 },
+        { transform: `translate3d(${(slot - (count - 1) / 2) * 1.4}px,0,0) rotate(0deg) scale(1.015)`, offset: 1 }
       ], {
         duration: riffleDuration,
-        delay: splitDuration + delay,
-        easing: 'cubic-bezier(.2,.68,.22,1)',
+        delay,
+        easing: 'cubic-bezier(.2,.68,.18,1)',
         fill: 'both'
       }));
     });
 
-    const riffleEnd = splitDuration + (count - 1) * gap + riffleDuration;
-    physicalCards.forEach((card, index) => {
+    const riffleEnd = splitDuration + (count - 1) * slotGap + riffleDuration;
+    physicalCards.forEach(card => {
       animations.push(card.animate([
-        { transform: 'translate3d(0,0,0) rotate(0deg) scale(1.012)' },
-        { transform: 'translate3d(0,0,0) rotate(0deg) scale(1)' }
+        { transform: 'translate3d(0,0,0) scale(1.015)' },
+        { transform: 'translate3d(0,0,0) scale(1)' }
       ], {
         duration: settleDuration,
         delay: riffleEnd,
@@ -202,15 +200,17 @@
     shuffleTimer = window.setTimeout(() => {
       animations.forEach(animation => animation.cancel());
       deckStage.classList.remove('is-shuffling');
-      physicalCards.forEach((card, index) => {
+      physicalCards.forEach(card => {
         card.style.transform = '';
         card.style.opacity = '';
-        card.style.zIndex = String(index + 1);
       });
+
+      // A fizikai keverés eredménye a húzási sorrendben is érvényesül.
+      remaining = shuffle(remaining);
       drawCard.style.pointerEvents = '';
       update();
       resultMessage.textContent = 'A pakli megkeverve! Húzhatsz egy lapot.';
-    }, total + 120);
+    }, total + 140);
   }
 
   function reset() {
