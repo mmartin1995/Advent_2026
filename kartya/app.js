@@ -72,7 +72,7 @@
     void deckStage.offsetWidth;
     deckStage.classList.add('is-shuffling');
     window.clearTimeout(shuffleTimer);
-    shuffleTimer = window.setTimeout(() => deckStage.classList.remove('is-shuffling'), 700);
+    shuffleTimer = window.setTimeout(() => deckStage.classList.remove('is-shuffling'), 1400);
   }
 
   function reset() {
