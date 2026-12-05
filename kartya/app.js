@@ -115,13 +115,17 @@
     drawCard.disabled = true;
     drawCard.style.pointerEvents = 'none';
 
-    const duration = 1700;
-    const stagger = 90;
+    // Lassan, jól láthatóan szétterülő mozdulatok: a lapok két oldalra
+    // csúsznak, majd többször keresztezik egymás útját.
+    const duration = 2900;
+    const stagger = 165;
+    const sideShift = Math.min(112, Math.max(68, window.innerWidth * 0.2));
+    const lift = Math.min(76, Math.max(46, window.innerWidth * 0.13));
     const paths = [
-      [[0,0,0,1],[ -30,-34,-10,1.035],[22,-65,9,1.05],[-25,-22,-8,1.025],[18,-48,7,1.035],[0,0,0,1]],
-      [[0,0,0,1],[ 30,-44,11,1.035],[-22,-72,-9,1.05],[25,-28,8,1.025],[-18,-55,-7,1.035],[0,0,0,1]],
-      [[0,0,0,1],[-18,24,-13,1.04],[34,-25,12,1.055],[-32,-48,-10,1.03],[16,18,8,1.04],[0,0,0,1]],
-      [[0,0,0,1],[18,30,13,1.04],[-34,-22,-12,1.055],[32,-52,10,1.03],[-16,15,-8,1.04],[0,0,0,1]]
+      [[0,0,0,1],[-sideShift,-lift*.45,-13,1.035],[-sideShift*.82,-lift, -9,1.05],[sideShift*.2,-lift*.3,5,1.025],[sideShift*.72,-lift*.78,11,1.04],[0,0,0,1]],
+      [[0,0,0,1],[sideShift,-lift*.62,14,1.035],[sideShift*.78,-lift*1.12,10,1.05],[-sideShift*.25,-lift*.38,-6,1.025],[-sideShift*.76,-lift*.9,-12,1.04],[0,0,0,1]],
+      [[0,0,0,1],[-sideShift*.72,lift*.18,-16,1.04],[sideShift*.9,-lift*.42,15,1.055],[-sideShift,-lift*.92,-12,1.03],[sideShift*.55,lift*.12,9,1.04],[0,0,0,1]],
+      [[0,0,0,1],[sideShift*.72,lift*.25,16,1.04],[-sideShift*.9,-lift*.5,-15,1.055],[sideShift,-lift*1.02,12,1.03],[-sideShift*.55,lift*.1,-9,1.04],[0,0,0,1]]
     ];
     const animationHandles = [];
     physicalCards.forEach((card, index) => {
