@@ -5,6 +5,7 @@
   const shuffleButton = document.getElementById('shuffleButton');
   const resetButton = document.getElementById('resetButton');
   const deckStage = document.getElementById('deckStage');
+  const deckStack = document.getElementById('deckStack');
   const deckCount = document.getElementById('deckCount');
   const cardInner = document.getElementById('cardInner');
   const foodIcon = document.getElementById('foodIcon');
@@ -32,8 +33,22 @@
     return result;
   }
 
+  function renderStack() {
+    deckStack.innerHTML = '';
+    const layers = Math.max(0, remaining.length - 1);
+    for (let i = 0; i < layers; i++) {
+      const layer = document.createElement('div');
+      layer.className = 'stack-card';
+      layer.style.setProperty('--layer', i);
+      layer.style.zIndex = String(i + 1);
+      deckStack.appendChild(layer);
+    }
+    drawCard.style.zIndex = String(layers + 2);
+  }
+
   function update() {
     const count = remaining.length;
+    renderStack();
     deckCount.textContent = count === 1 ? '1 kártya maradt a pakliban' : count + ' kártya van a pakliban';
     drawCard.disabled = count === 0 || busy;
     drawButton.disabled = count === 0 || busy;
@@ -71,8 +86,12 @@
     deckStage.classList.remove('is-shuffling');
     void deckStage.offsetWidth;
     deckStage.classList.add('is-shuffling');
+    deckStack.querySelectorAll('.stack-card').forEach((card, index) => {
+      card.style.setProperty('--shuffle-delay', (index * 55) + 'ms');
+    });
+    drawCard.style.setProperty('--shuffle-delay', '180ms');
     window.clearTimeout(shuffleTimer);
-    shuffleTimer = window.setTimeout(() => deckStage.classList.remove('is-shuffling'), 1400);
+    shuffleTimer = window.setTimeout(() => deckStage.classList.remove('is-shuffling'), 1900);
   }
 
   function reset() {
