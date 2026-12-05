@@ -118,8 +118,8 @@
     drawCard.disabled = true;
     drawCard.style.pointerEvents = 'none';
 
-    const duration = 760;
-    const stagger = 48;
+    const duration = 1700;
+    const stagger = 90;
     const paths = [
       [[0,0,0,1],[ -30,-34,-10,1.035],[22,-65,9,1.05],[-25,-22,-8,1.025],[18,-48,7,1.035],[0,0,0,1]],
       [[0,0,0,1],[ 30,-44,11,1.035],[-22,-72,-9,1.05],[25,-28,8,1.025],[-18,-55,-7,1.035],[0,0,0,1]],
