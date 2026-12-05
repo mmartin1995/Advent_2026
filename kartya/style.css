@@ -102,3 +102,52 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#76
   @keyframes shuffle-left{0%,100%{transform:translate(8px,5px) rotate(3deg)}15%{transform:translate(-28px,-14px) rotate(-13deg)}32%{transform:translate(25px,-18px) rotate(12deg)}50%{transform:translate(-22px,6px) rotate(-10deg)}68%{transform:translate(17px,-12px) rotate(8deg)}84%{transform:translate(-8px,0) rotate(-4deg)}}
   @keyframes shuffle-right{0%,100%{transform:translate(-9px,9px) rotate(-4deg)}15%{transform:translate(28px,-16px) rotate(13deg)}32%{transform:translate(-25px,-14px) rotate(-12deg)}50%{transform:translate(22px,4px) rotate(10deg)}68%{transform:translate(-17px,-13px) rotate(-8deg)}84%{transform:translate(8px,1px) rotate(4deg)}}
 }
+
+/* Mobilos kártyaméret és a kártya két oldalának stabil 3D elválasztása */
+.deck-stage{
+  width:min(72vw,250px);
+  aspect-ratio:3 / 4;
+  flex:0 0 auto;
+  margin-inline:auto;
+}
+.deck-stack,.deck-card,.card-inner{position:absolute;inset:0;width:100%;height:100%}
+.deck-card{display:block;overflow:visible;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.card-inner{
+  display:block;
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+}
+.card-side{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:flex;
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+.card-side--back{
+  transform:rotateY(0deg) translateZ(1px);
+  -webkit-transform:rotateY(0deg) translateZ(1px);
+  background-image:url('card-back.svg');
+  background-position:center;
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+}
+.card-side--front{
+  transform:rotateY(180deg) translateZ(1px);
+  -webkit-transform:rotateY(180deg) translateZ(1px);
+}
+.deck-hint{z-index:1;bottom:7%;left:0;right:0;text-align:center}
+@media(max-width:480px){
+  .page{width:min(100% - 28px,760px);padding:30px 0 32px}
+  .heading{margin-bottom:20px}
+  .heading h1{font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.12}
+  .deck-stage{width:min(68vw,245px);max-width:245px}
+  .card-side--front{padding:18px 12px}
+  .food-icon{width:78px;height:78px;margin:14px 0 10px}
+  .restaurant-name{font-size:1.35rem}
+  .front-caption{font-size:.68rem}
+  .deck-count{margin-top:18px}
+  .actions{margin-top:20px}
+}
