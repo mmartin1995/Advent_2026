@@ -6,7 +6,6 @@
   const resetButton = document.getElementById('resetButton');
   const deckStage = document.getElementById('deckStage');
   const deckStack = document.getElementById('deckStack');
-  const deckCount = document.getElementById('deckCount');
   const cardInner = document.getElementById('cardInner');
   const foodIcon = document.getElementById('foodIcon');
   const restaurantName = document.getElementById('restaurantName');
@@ -59,7 +58,6 @@
   function update() {
     const count = remaining.length;
     renderStack();
-    deckCount.textContent = count === 1 ? '1 kártya maradt a pakliban' : count + ' kártya van a pakliban';
     drawCard.disabled = count === 0 || busy;
     drawButton.disabled = count === 0 || busy;
     shuffleButton.disabled = count < 2 || busy;
