@@ -34,17 +34,25 @@
   }
 
   function renderStack() {
+    // Minden megmaradt lap saját DOM-elemet kap; a legfelső a húzható gomb.
     deckStack.innerHTML = '';
-    const layers = Math.max(0, remaining.length - 1);
-    for (let i = 0; i < layers; i++) {
+    const topCard = remaining[remaining.length - 1];
+    remaining.slice(0, -1).forEach((card, index) => {
       const layer = document.createElement('div');
       layer.className = 'stack-card';
-      layer.style.setProperty('--layer', i);
-      layer.style.zIndex = String(i + 1);
+      layer.dataset.cardId = String(cards.indexOf(card));
+      layer.setAttribute('aria-hidden', 'true');
+      layer.style.zIndex = String(index + 1);
+      layer.style.setProperty('--layer', index);
       deckStack.appendChild(layer);
+    });
+    if (topCard) {
+      drawCard.dataset.cardId = String(cards.indexOf(topCard));
+      drawCard.style.zIndex = String(remaining.length + 1);
+      deckStack.appendChild(drawCard);
+    } else {
+      drawCard.remove();
     }
-    deckStack.appendChild(drawCard);
-    drawCard.style.zIndex = String(layers + 2);
   }
 
   function update() {
@@ -86,73 +94,82 @@
   function animateShuffle() {
     window.clearTimeout(shuffleTimer);
     deckStage.classList.remove('is-shuffling');
-
-    const layers = [...deckStack.querySelectorAll('.stack-card')];
-    const physicalCards = [...layers, drawCard];
-    if (physicalCards.length < 2) return;
-
-    // A pakli két félre nyílik. Ezután a lapok felváltva,
-    // egyenként csúsznak a közös pakliba, mint a riffle shuffle-nél.
-    const middle = Math.ceil(physicalCards.length / 2);
-    const leftPile = physicalCards.slice(0, middle);
-    const rightPile = physicalCards.slice(middle);
-    const ordered = [];
-    let li = leftPile.length - 1;
-    let ri = rightPile.length - 1;
-    while (li >= 0 || ri >= 0) {
-      if (li >= 0) ordered.push({card:leftPile[li], side:-1}), li--;
-      if (ri >= 0) ordered.push({card:rightPile[ri], side:1}), ri--;
+    const physicalCards = [...deckStack.querySelectorAll('.stack-card'), ...(drawCard.isConnected ? [drawCard] : [])];
+    if (physicalCards.length < 2) {
+      update();
+      return;
     }
 
-    // Rövid, látható szünet után a két csomag különválik.
-    physicalCards.forEach((card,index) => {
-      const side = index < middle ? -1 : 1;
-      const offset = (index % Math.max(1,middle)) * 1.15;
-      card.style.zIndex = String(index + 1);
-      card.style.transform = `translate(${side * 27}px,${offset}px) rotate(${side * 3}deg)`;
-    });
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      resultMessage.textContent = 'A pakli megkeverve! Húzhatsz egy lapot.';
+      update();
+      return;
+    }
 
-    drawCard.style.pointerEvents = 'none';
-    const startDelay = 260;
-    const step = 105;
-    const duration = 310;
-
-    ordered.forEach(({card,side},index) => {
-      const offset = index * 0.9;
-      card.animate([
-        { transform: `translate(${side * 27}px,${offset - 5}px) rotate(${side * 3}deg)`, offset:0 },
-        { transform: `translate(${side * 38}px,${offset - 17}px) rotate(${side * 5}deg)`, offset:.28 },
-        { transform: `translate(${-side * 13}px,${offset - 8}px) rotate(${-side * 2}deg)`, offset:.68 },
-        { transform: `translate(0px,${offset}px) rotate(0deg)`, offset:1 }
-      ], {
-        duration,
-        delay:startDelay + index * step,
-        easing:'cubic-bezier(.22,.75,.25,1)',
-        fill:'forwards'
-      });
-      card.style.zIndex = String(layers.length + 3 + index);
-    });
-
-    const total = startDelay + Math.max(0,ordered.length - 1) * step + duration;
+    deckStage.classList.add('is-shuffling');
     shuffleButton.disabled = true;
+    drawButton.disabled = true;
+    drawCard.disabled = true;
+    drawCard.style.pointerEvents = 'none';
+
+    const duration = 760;
+    const stagger = 48;
+    const paths = [
+      [[0,0,0,1],[ -30,-34,-10,1.035],[22,-65,9,1.05],[-25,-22,-8,1.025],[18,-48,7,1.035],[0,0,0,1]],
+      [[0,0,0,1],[ 30,-44,11,1.035],[-22,-72,-9,1.05],[25,-28,8,1.025],[-18,-55,-7,1.035],[0,0,0,1]],
+      [[0,0,0,1],[-18,24,-13,1.04],[34,-25,12,1.055],[-32,-48,-10,1.03],[16,18,8,1.04],[0,0,0,1]],
+      [[0,0,0,1],[18,30,13,1.04],[-34,-22,-12,1.055],[32,-52,10,1.03],[-16,15,-8,1.04],[0,0,0,1]]
+    ];
+    const animationHandles = [];
+    physicalCards.forEach((card, index) => {
+      const path = paths[index % paths.length];
+      const frames = path.map((point, frameIndex) => ({
+        transform: `translate(${point[0]}px,${point[1]}px) rotate(${point[2]}deg) scale(${point[3]})`,
+        opacity: frameIndex === 0 || frameIndex === path.length - 1 ? 1 : 0.78 + ((index + frameIndex) % 3) * 0.08,
+        offset: frameIndex / (path.length - 1)
+      }));
+      // A lapok eltérő időpontokban kerülnek előre, majd hátra a rétegsorban.
+      const delay = index * stagger;
+      card.style.zIndex = String(physicalCards.length - index + 10);
+      const animation = card.animate(frames, {
+        duration,
+        delay,
+        easing: 'cubic-bezier(.22,.72,.2,1)',
+        fill: 'both'
+      });
+      animationHandles.push(animation);
+      window.setTimeout(() => {
+        if (card.isConnected) card.style.zIndex = String(index + 1);
+      }, delay + Math.round(duration * 0.48));
+      window.setTimeout(() => {
+        if (card.isConnected) card.style.zIndex = String(physicalCards.length - index + 20);
+      }, delay + Math.round(duration * 0.76));
+    });
+
+    const total = (physicalCards.length - 1) * stagger + duration;
     shuffleTimer = window.setTimeout(() => {
-      physicalCards.forEach(card => {
-        card.getAnimations().forEach(animation => animation.cancel());
+      animationHandles.forEach(animation => animation.cancel());
+      deckStage.classList.remove('is-shuffling');
+      physicalCards.forEach((card, index) => {
         card.style.transform = '';
-        card.style.zIndex = '';
+        card.style.opacity = '';
+        card.style.zIndex = String(index + 1);
       });
       drawCard.style.pointerEvents = '';
       update();
       resultMessage.textContent = 'A pakli megkeverve! Húzhatsz egy lapot.';
-    }, total + 80);
+    }, total + 100);
   }
 
   function reset() {
     if (busy) return;
+    window.clearTimeout(shuffleTimer);
     remaining = shuffle(cards);
     drawn = 0;
     hasRevealedCard = false;
     drawCard.classList.remove('is-flipped');
+    cardInner.classList.remove('is-flipped');
     restaurantName.textContent = '';
     foodIcon.innerHTML = '';
     cardNumber.textContent = '';
