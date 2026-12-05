@@ -3,7 +3,6 @@
   const drawCard = document.getElementById('drawCard');
   const drawButton = document.getElementById('drawButton');
   const shuffleButton = document.getElementById('shuffleButton');
-  const resetButton = document.getElementById('resetButton');
   const deckStage = document.getElementById('deckStage');
   const deckStack = document.getElementById('deckStack');
   const cardInner = document.getElementById('cardInner');
@@ -60,8 +59,8 @@
     renderStack();
     drawCard.disabled = count === 0 || busy;
     drawButton.disabled = count === 0 || busy;
-    shuffleButton.disabled = count < 2 || busy;
-    if (count === 0) resultMessage.textContent = 'Elfogyott a pakli. Kattints az Újrakezdésre az újabb húzáshoz.';
+    shuffleButton.disabled = busy;
+    if (count === 0) resultMessage.textContent = 'Elfogyott a pakli. Keverd meg az újrakezdéshez.';
   }
 
   function reveal() {
@@ -185,11 +184,8 @@
   drawCard.addEventListener('click', reveal);
   drawButton.addEventListener('click', reveal);
   shuffleButton.addEventListener('click', () => {
-    if (busy || remaining.length < 2) return;
-    remaining = shuffle(remaining);
-    update();
-    animateShuffle();
+    if (busy) return;
+    reset();
   });
-  resetButton.addEventListener('click', reset);
   reset();
 })();
